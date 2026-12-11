@@ -25,6 +25,7 @@
     room: { mode: "single", turns: 4, target: "pickle", items: [], timer: 0, lastSync: null, sending: false, tidy: false },
     acking: new Set(),
   };
+   let deferredInstallPrompt = null;
 
   /* ------------------------------------------------------------------ 유틸 */
   const esc = (value) =>
@@ -626,11 +627,34 @@
     $$(".tab").forEach((button) => button.addEventListener("click", () => setTab(button.dataset.tab)));
 
     $("#logout").addEventListener("click", () => signOut(""));
+     const installButton = $("#install-app");
+     if (installButton) {
+        if (window.matchMedia("display-mode: standalone").matches) installButton.hidden = true;
+        installButton.addEventListener("click", async () => {
+           if (deferredInstallPrompt) {
+              deferredInstallPrompt.prompt();
+              await deferredInstallPrompt.userChoice;
+              deferredInstallPrompt = null;
+              installButton.hidden = true;
+           } else {
+              toast("크롬 메뉴(⋮) → 앱 설치, 없으면 홈 화면에 추가");
+           }
+        });
+     }
+     window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+     });
+     window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        const installedButton = $("#install-app");
+        if (installedButton) installedButton.hidden = true;
+     });
 
     $$("#desk-target .seg").forEach((button) =>
       button.addEventListener("click", () => {
         state.desk.target = button.dataset.target === "muse" ? "muse" : "pickle";
-        updateDeskHint();
+         updateDeskHint();
         $("#desk-input").focus();
       })
     );
