@@ -1,5 +1,5 @@
 /* AI 비서실 — 정적 대시보드
-   나(노랑) · 피클 AI(민트) · 메타 뮤즈(연보라) 세 사람의 색을 일관되게 쓴다. */
+   나(노랑) · 피클 AI(민트) · 메타 뮤즈(연보라) · 제미나이(하늘) 네 사람의 색을 일관되게 쓴다. */
 
 :root {
   --bg: #f6f5f0;
@@ -23,7 +23,7 @@
   --muse: #f1ecff;
   --muse-line: #dcd1fa;
   --muse-ink: #6b4bc4;
-  --muse-av: #e2d8ff;
+  --muse-av: #e2d8ff; --gemini: #e8f0fe; --gemini-line: #c2d7fb; --gemini-ink: #1a56c4; --gemini-av: #d3e3fd;
 
   --radius: 20px;
   --shadow: 0 1px 2px rgba(29, 29, 27, 0.04), 0 8px 24px rgba(29, 29, 27, 0.05);
@@ -333,7 +333,7 @@ button {
 /* ---------------------------------------------------------------- 비서실 지시 */
 .segmented {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 8px;
 }
 
@@ -366,7 +366,7 @@ button {
   color: var(--pickle-ink);
 }
 
-.seg.is-active[data-target="muse"] {
+.seg.is-active[data-target="gemini"] { background: var(--gemini); border-color: var(--gemini-line); color: var(--gemini-ink); } .seg.is-active[data-target="muse"] {
   background: var(--muse);
   border-color: var(--muse-line);
   color: var(--muse-ink);
@@ -460,7 +460,7 @@ button {
 }
 
 .desk-item[data-role="pickle"] { border-left-color: var(--pickle-line); }
-.desk-item[data-role="muse"] { border-left-color: var(--muse-line); }
+.desk-item[data-role="muse"] { border-left-color: var(--muse-line); } .desk-item[data-role="gemini"] { border-left-color: var(--gemini-line); }
 
 .desk-qhead {
   display: flex;
@@ -484,7 +484,7 @@ button {
 }
 
 .chip.pickle { background: var(--pickle); border-color: var(--pickle-line); color: var(--pickle-ink); }
-.chip.muse { background: var(--muse); border-color: var(--muse-line); color: var(--muse-ink); }
+.chip.muse { background: var(--muse); border-color: var(--muse-line); color: var(--muse-ink); } .chip.gemini { background: var(--gemini); border-color: var(--gemini-line); color: var(--gemini-ink); }
 
 .stamp {
   color: var(--ink-3);
@@ -517,7 +517,7 @@ button {
   color: var(--ink);
 }
 
-.desk-answer.done[data-role="muse"] {
+.desk-answer.done[data-role="gemini"] { background: var(--gemini); border: 1px solid var(--gemini-line); color: var(--ink); } .desk-answer.done[data-role="muse"] {
   background: var(--muse);
   border: 1px solid var(--muse-line);
   color: var(--ink);
@@ -628,7 +628,7 @@ button {
   border-color: var(--pickle-line);
 }
 
-.msg.muse .avatar {
+.msg.gemini .avatar { background: var(--gemini-av); } .msg.muse .avatar {
   background: var(--muse-av);
   border-color: var(--muse-line);
 }
@@ -675,7 +675,7 @@ button {
   border-bottom-left-radius: 6px;
 }
 
-.msg.muse .bubble {
+.msg.gemini .bubble { background: var(--gemini); border-color: var(--gemini-line); } .msg.muse .bubble {
   background: var(--muse);
   border-color: var(--muse-line);
   border-bottom-left-radius: 6px;
@@ -878,7 +878,7 @@ button {
   color: var(--pickle-ink);
 }
 
-.tp.is-active[data-target="muse"] {
+.tp.is-active[data-target="gemini"] { background: var(--gemini); border-color: var(--gemini-line); color: var(--gemini-ink); } .tp.is-active[data-target="muse"] {
   background: var(--muse);
   border-color: var(--muse-line);
   color: var(--muse-ink);
