@@ -329,7 +329,7 @@
 
   /* ------------------------------------------------------------------ 비서실 지시 */
   function roleNameForDesk() {
-    return roleOf(state.desk.target === "muse" ? "web" : "pickle").label;
+    return roleOf(state.desk.target === "muse" ? "web" : state.desk.target === "gemini" ? "gemini" : "pickle").label;
   }
 
   function updateDeskHint() {
@@ -566,7 +566,7 @@
       input.placeholder = `${turns}턴 회의 주제를 적어 주세요 — 뮤즈가 먼저 기획해요`;
       $("#room-hint").textContent = `${turns}턴이면 ${meetingOrderText(turns)}`;
     } else {
-      const role = roleOf(state.room.target === "muse" ? "web" : "pickle");
+      const role = roleOf(state.room.target === "muse" ? "web" : state.room.target === "gemini" ? "gemini" : "pickle");
       input.placeholder = `${role.label}에게 한 번만 물어볼 내용을 적어 주세요`;
       $("#room-hint").textContent = "한 번만 묻고 답을 기다려요.";
     }
@@ -653,7 +653,7 @@
 
     $$("#desk-target .seg").forEach((button) =>
       button.addEventListener("click", () => {
-        state.desk.target = button.dataset.target === "muse" ? "muse" : "pickle";
+        state.desk.target = ["muse", "gemini"].includes(button.dataset.target) ? button.dataset.target : "pickle";
          updateDeskHint();
         $("#desk-input").focus();
       })
@@ -669,7 +669,7 @@
 
     $$(".tp").forEach((button) =>
       button.addEventListener("click", () => {
-        state.room.target = button.dataset.target === "muse" ? "muse" : "pickle";
+        state.room.target = ["muse", "gemini"].includes(button.dataset.target) ? button.dataset.target : "pickle";
         $$(".tp").forEach((other) => other.classList.toggle("is-active", other === button));
         updateRoomComposer();
       })
