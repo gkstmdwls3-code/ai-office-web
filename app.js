@@ -39,7 +39,9 @@
   const roleOf = (source) =>
     source === "pickle"
       ? { key: "pickle", label: "피클 AI", emoji: "🍼" }
-      : { key: "muse", label: "메타 뮤즈", emoji: "🪶" };
+      : source === "gemini"
+        ? { key: "gemini", label: "제미나이", emoji: "✨" }
+        : { key: "muse", label: "메타 뮤즈", emoji: "🪶" };
 
   const timeText = (iso) => {
     if (!iso) return "";
@@ -540,12 +542,10 @@
   }
 
   function meetingOrderText(turns) {
-    if (turns <= 4) {
-      const names = [];
-      for (let index = 1; index <= turns; index += 1) names.push(index % 2 ? "메타 뮤즈" : "피클 AI");
-      return `${names.join(" → ")} 순서로 답해요.`;
-    }
-    return `메타 뮤즈부터 번갈아 ${turns}턴 답해요.`;
+    const order = ["메타 뮤즈", "피클 AI", "제미나이"];
+    const names = [];
+    for (let index = 1; index <= turns; index += 1) names.push(order[(index - 1) % 3]);
+    return `${names.join(" → ")} 순서로 답해요.`;
   }
 
   function updateRoomComposer() {
